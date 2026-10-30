@@ -5,20 +5,40 @@ import "../styles/global.css";
 
 interface Props {
 	title: string;
+	description?: string;
 }
 
-const { title } = Astro.props;
+const {
+	title,
+	description = "Sparsh Kaushik is a software engineer building web and mobile apps with TypeScript, React, Next.js and React Native.",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og.jpg", Astro.site);
 ---
 
 <!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <meta name="description" content="Astro description" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <meta name="theme-color" content="#0f0f0f" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="canonical" href={canonical} />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Sparsh Kaushik" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+
         <link
             href="https://fonts.googleapis.com/css?family=Poppins"
             rel="stylesheet"
@@ -37,16 +57,22 @@ const { title } = Astro.props;
                         (window as any).plausible.q || []).push(arguments);
                 };
         </script>
+        <ClientRouter />
     </head>
     <body>
         <TopBar />
-        <ClientRouter />
         <slot />
-        <div class="flex flex-col justify-center items-center mt-16">
-            <img src="/favicon.svg" alt="Astro" width="48" height="48" />
+        <footer class="flex flex-col justify-center items-center gap-2 mt-16">
+            <a href="/" aria-label="Home">
+                <img src="/favicon.svg" alt="" width="48" height="48" />
+            </a>
+            <nav aria-label="Footer" class="flex items-center gap-5">
+                <a href="https://www.linkedin.com/in/sparshkaushik/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-text">LinkedIn</a>
+                <a href="https://github.com/sparshkaushik" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-text">GitHub</a>
+            </nav>
             <p>
-                Made with <a href="https://astro.build" class="text-text">Astro</a>
+                Made with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="text-text">Astro</a>
             </p>
-        </div>
+        </footer>
     </body>
 </html>

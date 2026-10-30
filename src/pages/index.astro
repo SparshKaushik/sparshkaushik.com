@@ -8,62 +8,53 @@ import SocialButton from "../components/SocialButton.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Sparsh Kaushik">
+<Layout title="Sparsh Kaushik · Software Engineer">
   <main class="w-full flex flex-col items-center justify-center gap-6">
     <div class="w-full grid grid-cols-1 min-[750px]:grid-cols-[2fr_1fr] gap-4">
       <InfoBox class="flex items-center gap-4 md:gap-8">
-        <img src="/illustration.webp" alt="Sparsh Kaushik" class="w-32 mx-2 md:mx-8" />
-        <div class="flex flex-col gap-2 md:gap-4">
-          <div class="uppercase text-base leading-4 font-bold">A Full Stack Developer</div>
-          <div class="uppercase text-[2rem] leading-8 font-bold text-text!">Sparsh Kaushik</div>
-          <div class="description">I do wizaradry specialising in web.</div>
-          <ArrowLink href="/about" />
+        <img src="/illustration.webp" alt="Illustration of Sparsh working on a laptop" width="412" height="700" class="w-32 mx-2 md:mx-8" transition:name="avatar" />
+        <div class="flex flex-col items-start gap-2 md:gap-4">
+          <div class="uppercase text-base leading-4 font-bold">Software Engineer</div>
+          <h1 class="uppercase text-[2rem] leading-8 font-bold text-text!">Sparsh Kaushik</h1>
+          <p class="description">I build web &amp; mobile apps, currently leading frontend at Newsa.</p>
+          <ArrowLink href="/about" label="About me" stretch />
         </div>
       </InfoBox>
       <InfoBox class="flex-col justify-between">
-        <img src="/workillus.svg" alt="Sparsh Kaushik" class="h-40" />
+        <img src="/workillus.svg" alt="" class="h-40" />
         <div class="w-full flex items-center justify-between">
           <InfoBoxText lead="Showcase" title="Projects" titleClass="text-text!" />
-          <ArrowLink href="/work" variant="free" />
+          <ArrowLink href="/work" label="See my projects" variant="free" stretch />
         </div>
       </InfoBox>
     </div>
-    <div class="w-full grid grid-cols-1 min-[750px]:grid-cols-[2fr_1fr] md:grid-cols-[2fr_1fr] xl:grid-cols-[1fr_1fr_4fr] gap-4">
-      <InfoBox class="flex items-center justify-evenly gap-4">
-        <InfoBox class="flex-col items-center justify-center gap-4">
-          <div class="uppercase text-[2rem] leading-8 font-bold text-center text-text!">3</div>
-          <div class="uppercase text-sm leading-4 font-bold text-center">
-            Cool<br />
-             Internships
-          </div>
-        </InfoBox>
-        <InfoBox class="flex-col items-center justify-center gap-4">
-          <div class="uppercase text-[2rem] leading-8 font-bold text-center text-text!">2</div>
-          <div class="uppercase text-sm leading-4 font-bold text-center">Freelance <br />Projects</div>
-        </InfoBox>
+    <div class="w-full grid grid-cols-1 min-[750px]:grid-cols-[2fr_1fr] xl:grid-cols-[1fr_1fr_1.5fr] gap-4">
+      <InfoBox class="flex-col items-center justify-center gap-4">
+        <div class="uppercase text-[2rem] leading-8 font-bold text-center text-text!">4+</div>
+        <div class="uppercase text-sm leading-4 font-bold text-center whitespace-nowrap">Years of<br />Shipping</div>
       </InfoBox>
       <InfoBox class="flex-col justify-around gap-4 pt-5!">
         <div class="flex items-center justify-between gap-4 md:gap-6">
-          <SocialButton href="https://www.linkedin.com/in/sparshkaushik/" class="p-0">
-            <Linkedin class="svg stroke-text group-hover:stroke-bg" />
+          <SocialButton href="https://www.linkedin.com/in/sparshkaushik/" label="LinkedIn" class="p-0">
+            <Linkedin class="svg stroke-text group-hover:stroke-bg" aria-hidden="true" />
           </SocialButton>
-          <SocialButton href="https://www.github.com/sparshkaushik/">
-            <Github class="svg fill-text group-hover:fill-bg" />
+          <SocialButton href="https://www.github.com/sparshkaushik/" label="GitHub">
+            <Github class="svg fill-text group-hover:fill-bg" aria-hidden="true" />
           </SocialButton>
         </div>
         <div class="w-full flex items-center justify-between">
           <InfoBoxText lead="Stay With Me" title="Profiles" titleClass="text-text!" />
-          <ArrowLink href="/contact" variant="free" />
+          <ArrowLink href="/contact" label="All profiles" variant="free" />
         </div>
       </InfoBox>
-      <InfoBox class="relative flex-col justify-between gap-4 z-10">
+      <InfoBox class="relative flex-col justify-between gap-4 z-10 min-[750px]:col-span-2 xl:col-span-1">
         <div class="absolute inset-0 -z-10">
-          <img src="/bg.svg" class="w-full h-full object-cover object-center rounded-[30px] opacity-80" />
+          <img src="/bg.svg" alt="" class="w-full h-full object-cover object-center rounded-[30px] opacity-80" />
         </div>
-        <div class="hehe"></div>
+        <div></div>
         <div class="w-full flex items-center justify-between">
           <InfoBoxText lead="Let's Get In" title="Touch" titleClass="text-text!" />
-          <ArrowLink href="/contact" variant="top" />
+          <ArrowLink href="/contact" label="Contact me" variant="top" stretch />
         </div>
       </InfoBox>
     </div>

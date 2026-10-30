@@ -1,0 +1,19 @@
+---
+import ArrowLink from "../components/ArrowLink.astro";
+import InfoBox from "../components/InfoBox.astro";
+import InfoBoxText from "../components/InfoBoxText.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Page not found · Sparsh Kaushik" description="This page doesn't exist.">
+  <main class="w-full flex justify-center">
+    <InfoBox class="w-full max-w-2xl flex-col items-start! gap-6 min-[600px]:flex-row min-[600px]:items-center!">
+      <img src="/workillus.svg" alt="" class="h-32 opacity-80" />
+      <div class="flex flex-col gap-4">
+        <InfoBoxText lead="Error 404" title="Page not found" titleClass="text-text!" />
+        <p>This page doesn't exist or has moved. Let's get you back home.</p>
+        <ArrowLink href="/" label="Back to home" variant="free" stretch class="self-start" />
+      </div>
+    </InfoBox>
+  </main>
+</Layout>

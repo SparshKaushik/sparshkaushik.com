@@ -1,24 +1,33 @@
 ---
 interface Props {
-	href: string;
+	href?: string;
+	/** Accessible name for the icon-only link. */
+	label?: string;
+	/** Render a non-interactive circle, for use inside a larger link that handles hover via `group`. */
+	as?: "a" | "span";
 	class?: string;
 }
 
-const { href, class: className = "" } = Astro.props;
+const { href, label, as: Tag = "a", class: className = "" }: Props = Astro.props;
+const external = Tag === "a" && !!href && /^https?:\/\//.test(href);
 ---
 
-<a
-  href={href}
+<Tag
+  href={Tag === 'a' ? href : undefined}
+  aria-label={Tag === 'a' ? label : undefined}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
   class:list={[
     'info-box',
     'p-4 sm:p-6 rounded-full flex items-center justify-center transition-all duration-200',
-    'text-text hover:text-bg active:text-bg hover:bg-text active:bg-text',
-    'group',
+    Tag === 'a'
+      ? 'text-text hover:text-bg active:text-bg hover:bg-text active:bg-text group'
+      : 'shrink-0 text-text group-hover:text-bg group-hover:bg-text',
     className,
   ]}
 >
   <slot />
-</a>
+</Tag>
 
 <style>
   .info-box {

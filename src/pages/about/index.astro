@@ -1,288 +1,281 @@
 ---
 import { Icon } from "astro-icon/components";
 import InfoBox from "../../components/InfoBox.astro";
+import SocialButton from "../../components/SocialButton.astro";
 import Layout from "../../layouts/Layout.astro";
 
-const technologies = [
+type Technology = { name: string; icon: string; class?: string };
+
+const technologies: { category: string; items: Technology[] }[] = [
 	{
-		name: "HTML",
-		icon: "logos:html-5",
+		category: "Languages",
+		items: [
+			{ name: "TypeScript", icon: "logos:typescript-icon" },
+			{ name: "JavaScript", icon: "logos:javascript" },
+			{ name: "Python", icon: "logos:python" },
+			{ name: "Golang", icon: "logos:go" },
+			{ name: "SQL", icon: "vscode-icons:file-type-sql" },
+			{ name: "Swift", icon: "logos:swift" },
+			{ name: "Kotlin", icon: "logos:kotlin-icon" },
+			{ name: "C", icon: "logos:c" },
+			{ name: "Java", icon: "logos:java" },
+			{ name: "HTML", icon: "logos:html-5" },
+			{ name: "CSS", icon: "logos:css-3" },
+		],
 	},
 	{
-		name: "CSS",
-		icon: "logos:css-3",
+		category: "Frontend & Mobile",
+		items: [
+			{ name: "React", icon: "logos:react" },
+			{ name: "Next.js", icon: "simple-icons:nextdotjs", class: "text-text" },
+			{ name: "React Native", icon: "logos:react" },
+			{ name: "Expo", icon: "vscode-icons:file-type-light-expo" },
+			{ name: "TanStack Query", icon: "react-query" },
+			{ name: "Legend State", icon: "legendstate" },
+			{ name: "Zustand", icon: "mdi:teddy-bear", class: "text-[#c58b5b]" },
+			{ name: "Tailwind", icon: "logos:tailwindcss-icon" },
+			{ name: "SASS", icon: "logos:sass" },
+			{ name: "SvelteKit", icon: "logos:svelte-icon" },
+			{ name: "Astro", icon: "simple-icons:astro", class: "text-text" },
+			{ name: "Shadcn UI", icon: "simple-icons:shadcnui", class: "text-text" },
+		],
 	},
 	{
-		name: "SASS",
-		icon: "logos:sass",
+		category: "Backend & Data",
+		items: [
+			{ name: "NodeJS", icon: "logos:nodejs-icon" },
+			{ name: "Bun", icon: "vscode-icons:file-type-bun" },
+			{ name: "ElysiaJS", icon: "elysia" },
+			{ name: "Express", icon: "simple-icons:express", class: "text-text" },
+			{ name: "Flask", icon: "flask-light" },
+			{ name: "PostgreSQL", icon: "logos:postgresql" },
+			{ name: "Supabase", icon: "supabase" },
+			{ name: "MongoDB", icon: "logos:mongodb-icon" },
+			{ name: "Redis", icon: "logos:redis" },
+			{ name: "MySQL", icon: "logos:mysql" },
+			{ name: "SQLite", icon: "vscode-icons:file-type-sqlite" },
+			{ name: "Firebase", icon: "logos:firebase" },
+			{ name: "Prisma", icon: "simple-icons:prisma", class: "text-text" },
+			{ name: "Drizzle ORM", icon: "material-icon-theme:drizzle" },
+		],
 	},
 	{
-		name: "Tailwind",
-		icon: "logos:tailwindcss-icon",
+		category: "Cloud & DevOps",
+		items: [
+			{ name: "Docker", icon: "logos:docker-icon" },
+			{ name: "Google Cloud", icon: "logos:google-cloud" },
+			{ name: "Cloudflare", icon: "logos:cloudflare-icon" },
+			{ name: "GitHub Actions", icon: "logos:github-actions" },
+			{ name: "EAS", icon: "simple-icons:expo", class: "text-text" },
+			{ name: "Linux", icon: "logos:linux-tux" },
+			{ name: "Git", icon: "logos:git-icon" },
+			{ name: "GitHub", icon: "mdi:github", class: "text-text" },
+		],
 	},
 	{
-		name: "JavaScript",
-		icon: "logos:javascript",
-	},
-	{
-		name: "TypeScript",
-		icon: "logos:typescript-icon",
-	},
-	{
-		name: "Python",
-		icon: "logos:python",
-	},
-	{
-		name: "Golang",
-		icon: "logos:go",
-	},
-	{
-		name: "React",
-		icon: "logos:react",
-	},
-	{
-		name: "React Native",
-		icon: "logos:react",
-	},
-	{
-		name: "Expo",
-		icon: "vscode-icons:file-type-light-expo",
-	},
-	{
-		name: "SvelteKit",
-		icon: "logos:svelte-icon",
-	},
-	{
-		name: "Astro",
-		icon: "logos:astro",
-	},
-	{
-		name: "Shadcn UI",
-		icon: "simple-icons:shadcnui",
-	},
-	{
-		name: "NodeJS",
-		icon: "logos:nodejs-icon",
-	},
-	{
-		name: "Bun",
-		icon: "vscode-icons:file-type-bun",
-	},
-	{
-		name: "ElysiaJS",
-		icon: "elysia",
-	},
-	{
-		name: "Flask",
-		icon: "flask-light",
-	},
-	{
-		name: "Firebase",
-		icon: "logos:firebase",
-	},
-	{
-		name: "Supabase",
-		icon: "supabase",
-	},
-	{
-		name: "Legend State",
-		icon: "legendstate",
-	},
-	{
-		name: "Prisma",
-		icon: "logos:prisma",
-	},
-	{
-		name: "Drizzle ORM",
-		icon: "material-icon-theme:drizzle",
-	},
-	{
-		name: "MySQL",
-		icon: "logos:mysql",
-	},
-	{
-		name: "PostgreSQL",
-		icon: "logos:postgresql",
-	},
-	{
-		name: "SQLite",
-		icon: "logos:sqlite",
-	},
-	{
-		name: "MongoDB",
-		icon: "logos:mongodb",
-	},
-	{
-		name: "Docker",
-		icon: "logos:docker-icon",
-	},
-	{
-		name: "Linux",
-		icon: "logos:linux-tux",
-	},
-	{
-		name: "Git",
-		icon: "logos:git-icon",
-	},
-	{
-		name: "GitHub",
-		icon: "mdi:github",
-	},
-	{
-		name: "Figma",
-		icon: "logos:figma",
+		category: "AI & Tools",
+		items: [
+			{ name: "Vertex AI", icon: "logos:google-cloud" },
+			{ name: "Vercel AI SDK", icon: "simple-icons:vercel", class: "text-text" },
+			{ name: "LangGraph", icon: "simple-icons:langgraph", class: "text-text" },
+			{ name: "Figma", icon: "logos:figma" },
+		],
 	},
 ];
+
+const experience: {
+	company: string;
+	location: string;
+	roles: { title: string; period: string; points: string[] }[];
+}[] = [
+	{
+		company: "Circec Solutions (Newsa)",
+		location: "Gurugram, Haryana · Hybrid",
+		roles: [
+			{
+				title: "Software Engineer",
+				period: "Jul 2025 – Present",
+				points: [
+					"Lead frontend for newsa.in, a marketplace for pre-loved kids' gear.",
+					"Built its iOS/Android app from scratch in Expo React Native, and its Next.js storefront.",
+					"Shipped checkout, in-app chat, seller payouts and user verification.",
+					"Own app releases, over-the-air updates and CI/CD.",
+				],
+			},
+			{
+				title: "Software Engineer (Intern)",
+				period: "Jan 2025 – Jul 2025",
+				points: [
+					"Built the Next.js frontend for Newsa's AI shopping assistant, including sign-in.",
+				],
+			},
+		],
+	},
+	{
+		company: "Nightjar Technologies",
+		location: "Gurugram, Haryana · Hybrid",
+		roles: [
+			{
+				title: "Software Engineer (Intern)",
+				period: "Jul 2024 – Aug 2024",
+				points: [
+					"Built Trailguard AI's web and mobile apps: live camera feeds, analytics and device monitoring.",
+				],
+			},
+		],
+	},
+	{
+		company: "Vivekananda Institute of Professional Studies",
+		location: "Delhi, India",
+		roles: [
+			{
+				title: "Full Stack Engineer",
+				period: "Nov 2022 – Dec 2024",
+				points: [
+					"Built event management and approval workflows for Manthan, the college's in-house ERP.",
+					"Migrated its data from Firebase to MongoDB.",
+					"Prototyped face-recognition attendance hardware.",
+				],
+			},
+		],
+	},
+	{
+		company: "Freelance",
+		location: "Remote",
+		roles: [
+			{
+				title: "Frontend Engineer",
+				period: "Jul 2023 – Nov 2023",
+				points: [
+					"Built a responsive SvelteKit analytics dashboard for a client.",
+				],
+			},
+		],
+	},
+];
+
+const education = [
+	{
+		period: "2021 – 2025",
+		title: "B.Tech. in Artificial Intelligence & Machine Learning",
+		school: "Vivekananda Institute of Professional Studies, Delhi",
+		note: "Member of the C.O.D.E. technical society and the college's ERP team.",
+	},
+	{
+		period: "2021",
+		title: "Secondary School",
+		school: "Delhi International Public School",
+	},
+];
+
+const sectionTitle = "text-2xl font-medium text-text mt-12 mb-6 first:mt-0";
 ---
 
-<Layout title="About">
+<Layout
+  title="About · Sparsh Kaushik"
+  description="Software engineer building web and mobile apps. Experience at Circec Solutions (Newsa), Nightjar and VIPS, plus the tools I work with."
+>
   <main class="w-full flex flex-col items-center justify-center gap-6">
     <div class="w-full grid grid-cols-1 gap-8 md:grid-cols-[1fr_2fr] md:gap-20">
-      <InfoBox class="relative top-0 h-fit flex-col items-center gap-8 md:sticky md:top-[10%]">
-        <img src="/illustration.webp" alt="Profile" class="max-h-[30vh]" />
-        <div>
-          <div class="text-2xl font-semibold text-text!">Sparsh Kaushik</div>
-          <div class="text-xl font-medium">Full Stack Developer</div>
+      <InfoBox class="relative top-0 h-fit flex-row items-center gap-5 md:flex-col md:gap-8 md:sticky md:top-[10%]">
+        <img
+          src="/illustration.webp"
+          alt="Illustration of Sparsh working on a laptop"
+          width="412"
+          height="700"
+          class="w-16 shrink-0 md:w-auto md:max-h-[30vh]"
+          transition:name="avatar"
+        />
+        <div class="flex flex-col gap-4 md:w-full">
+          <div>
+            <h1 class="text-2xl font-semibold text-text!">Sparsh Kaushik</h1>
+            <div class="text-base md:text-xl font-medium">Software Engineer</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <SocialButton href="https://www.linkedin.com/in/sparshkaushik/" label="LinkedIn" class="p-2.5! sm:p-3!">
+              <Icon name="mdi:linkedin" class="w-5 h-5" aria-hidden="true" />
+            </SocialButton>
+            <SocialButton href="https://github.com/sparshkaushik" label="GitHub" class="p-2.5! sm:p-3!">
+              <Icon name="mdi:github" class="w-5 h-5" aria-hidden="true" />
+            </SocialButton>
+          </div>
         </div>
-        <div class="flex items-center gap-4"></div>
       </InfoBox>
       <div class="resume">
-        <div class="text-2xl font-medium text-text mt-8 mb-4 first:mt-0">About Me</div>
+        <h2 class={sectionTitle}>About Me</h2>
         <p class="text-base font-normal">
-          I'm a Full Stack Developer who builds web and mobile applications
-          that scale. Currently at Newsa, I work across the stack with
-          TypeScript, Next.js, React Native, and Supabase to ship products used
-          by real people every day.
+          I'm a software engineer who builds web and mobile products end to end.
+          At Circec Solutions I lead frontend for newsa.in, a marketplace for
+          pre-loved kids' gear. I built its iOS/Android app from scratch in Expo
+          React Native, built its Next.js storefront, and own its release
+          pipeline.
         </p>
         <p class="text-base font-normal mt-4">
-          My journey includes building Manthan, an ERP system serving 8,000+
-          users at VIPS-TC, developing AI-powered platforms at Sortin, and
-          creating IoT dashboards for wildlife conservation at Nightjar. I'm
-          comfortable with React, Svelte, Node.js and I handle everything from database design to deployment. I love Bun BTW.
+          Before that I built Manthan, VIPS's in-house ERP, and Trailguard AI's
+          web and mobile apps at Nightjar. I'm comfortable across the stack,
+          from database design to deployment. I love Bun BTW.
         </p>
-        <div class="text-2xl font-medium text-text mt-8 mb-4">Experience</div>
-        <div class="flex flex-col mt-4">
-          <span class="text-[1.1rem] font-medium">Jul 2025 – Current</span>
-          <span class="text-[1.15rem] font-medium text-accent">Software Engineer</span>
-          <span class="text-base font-normal">Newsa (Hybrid) Gurugram, Haryana, India</span>
-          <ul class="list-disc pl-12 mt-2">
-            <li>
-              Building newsa.in web and mobile applications, developing
-              responsive user interfaces and cross-platform mobile experiences.
-            </li>
-            <li>
-              Technologies: TypeScript, NextJS, Expo, React Native, Tailwind
-              CSS, Supabase, Legend State.
-            </li>
-          </ul>
-        </div>
-        <div class="flex flex-col mt-4">
-          <span class="text-[1.1rem] font-medium">Jan 2025 – Jul 2025</span>
-          <span class="text-[1.15rem] font-medium text-accent">Software Engineer (Intern)</span>
-          <span class="text-base font-normal">Sortin (Hybrid) Gurugram, Haryana, India</span>
-          <ul class="list-disc pl-12 mt-2">
-            <li>
-              Engineered the frontend, integrated APIs, and optimized AI model
-              prompts for newsa.sortin.in, enabling the platform to collate
-              results from diverse sources via natural language user queries.
-            </li>
-            <li>
-              Technologies: TypeScript, NextJS, Tailwind CSS, React Query,
-              Supabase, Zustand.
-            </li>
-          </ul>
-        </div>
-        <div class="flex flex-col mt-4">
-          <span class="text-[1.1rem] font-medium">Jul 2024 – Aug 2024</span>
-          <span class="text-[1.15rem] font-medium text-accent">Software Engineer (Intern)</span>
-          <span class="text-base font-normal"
-            >Nightjar Technologies (Hybrid) Gurugram, Haryana, India</span
-          >
-          <ul class="list-disc pl-12 mt-2">
-            <li>
-              Developed and implemented a responsive web application and mobile
-              app for Trailguard AI, featuring sections like analytics
-              dashboards, real-time camera feed, battery monitoring, and
-              notification management.
-            </li>
-            <li>
-              Integrated complex API functionalities to ensure seamless
-              communication between the Frontend and Backend, enhancing the
-              app's performance and user experience.
-            </li>
-            <li>
-              Technologies: Typescript, NextJS, Expo, React Native, Tailwind
-              CSS, Axios, REST API.
-            </li>
-          </ul>
-        </div>
-        <div class="flex flex-col mt-4">
-          <span class="text-[1.1rem] font-medium">Nov 2022 – Dec 2024</span>
-          <span class="text-[1.15rem] font-medium text-accent">Full Stack Engineer - erp.vips.edu</span>
-          <span class="text-base font-normal"
-            >Vivekananda Institute of Professional Studies Delhi, India</span
-          >
-          <ul class="list-disc pl-12 mt-2">
-            <li>
-              Developed and deployed "Manthan," an in-house ERP system for
-              VIPS-TC College, supporting over 8,000 users with modules for
-              event management, faculty attendance, and an LMS for student
-              activities.
-            </li>
-            <li>
-              Integrated biometric hardware for accurate faculty attendance
-              tracking, ensuring precise and efficient record-keeping.
-            </li>
-            <li>
-              Provided multi-platform access through a web app, Android app, and
-              an admin dashboard, enhancing user accessibility and operational
-              efficiency.
-            </li>
-            <li>
-              Technologies: React, Typescript, SCSS, NextJS, React Native,
-              Firebase.
-            </li>
-          </ul>
-        </div>
-        <div class="flex flex-col mt-4">
-          <span class="text-[1.1rem] font-medium">Jul 2023 – Nov 2023</span>
-          <span class="text-[1.15rem] font-medium text-accent">Frontend Engineer</span>
-          <span class="text-base font-normal">Freelance Remote</span>
-          <ul class="list-disc pl-12 mt-2">
-            <li>
-              Developed and customized a responsive SvelteKit analytics
-              dashboard with interactive graphs, tailored to client needs for
-              optimized data visualization and decision-making.
-            </li>
-            <li>
-              Technologies: Typescript, SvelteKit, Tailwind CSS, REST API.
-            </li>
-          </ul>
-        </div>
-        <div class="text-2xl font-medium text-text mt-8 mb-4">Education</div>
-        <div class="flex flex-col mt-4">
-          <span class="text-[1.1rem] font-medium">2021 - 2025</span>
-          <span class="text-[1.15rem] font-medium text-accent">B.Tech. AIML</span>
-          <span class="text-base font-normal">VIPS-TC</span>
-          <p class="text-text mt-2">
-            Graduated with a Bachelor of Technology in Computer Science and
-            Engineering from VIPS-TC, where I was a member of the C.O.D.E.
-            technical society and the college's ERP Team.
-          </p>
-        </div>
-        <div class="flex flex-col mt-4">
-          <span class="text-[1.1rem] font-medium">2021</span>
-          <span class="text-[1.15rem] font-medium text-accent">SECONDARY SCHOOL</span>
-          <span class="text-base font-normal">Delhi International Public School</span>
-        </div>
-        <div class="text-2xl font-medium text-text mt-8 mb-4">Technologies</div>
-        <div class="grid grid-cols-[repeat(auto-fit,minmax(100px,1fr))] gap-4">
+
+        <h2 class={sectionTitle}>Experience</h2>
+        <ol class="flex flex-col gap-10 border-l border-text/10 ml-1.5">
           {
-            technologies.map((tech) => (
-              <div class="flex items-center gap-2">
-                <Icon name={tech.icon} class="w-8 h-8" />
-                {tech.name}
-              </div>
+            experience.map((job) => (
+              <li class="relative pl-6">
+                <span class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
+                <h3 class="text-[1.15rem] font-medium text-text">{job.company}</h3>
+                <div class="text-base font-normal">{job.location}</div>
+                <div class="flex flex-col gap-6 mt-4">
+                  {job.roles.map((role) => (
+                    <div>
+                      <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <span class="text-[1.15rem] font-medium text-accent">{role.title}</span>
+                        <span class="text-[1.1rem] font-medium">{role.period}</span>
+                      </div>
+                      <ul class="list-disc pl-5 mt-2 flex flex-col gap-1.5">
+                        {role.points.map((point) => (
+                          <li>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <h2 class={sectionTitle}>Education</h2>
+        <ol class="flex flex-col gap-8 border-l border-text/10 ml-1.5">
+          {
+            education.map((item) => (
+              <li class="relative pl-6">
+                <span class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 class="text-[1.15rem] font-medium text-accent">{item.title}</h3>
+                  <span class="text-[1.1rem] font-medium">{item.period}</span>
+                </div>
+                <div class="text-base font-normal">{item.school}</div>
+                {item.note && <p class="text-text mt-2">{item.note}</p>}
+              </li>
+            ))
+          }
+        </ol>
+
+        <h2 class={sectionTitle}>Technologies</h2>
+        <div class="flex flex-col gap-8">
+          {
+            technologies.map((group) => (
+              <section>
+                <h3 class="text-[1.1rem] font-medium mb-3">{group.category}</h3>
+                <ul class="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-4">
+                  {group.items.map((tech) => (
+                    <li class="flex items-center gap-2">
+                      <Icon name={tech.icon} class:list={["w-8 h-8 shrink-0", tech.class]} aria-hidden="true" />
+                      {tech.name}
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))
           }
         </div>

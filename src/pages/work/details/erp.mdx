@@ -1,42 +1,46 @@
 ---
 layout: ../../../layouts/ProjectDetailsLayout.astro
-title: ERP
+title: Manthan
+description: Manthan is the in-house ERP of Vivekananda Institute of Professional Studies. Sparsh built its event management and approval workflow.
 ---
 
 import { Icon } from 'astro-icon/components';
 import { Image } from 'astro:assets';
-import ERP1 from "../../../assets/erp/1.png";
-import ERP2 from "../../../assets/erp/2.png";
-import ERP3 from "../../../assets/erp/3.png";
-import ERP4 from "../../../assets/erp/4.png";
-import ERP5 from "../../../assets/erp/5.png";
+import ERP1 from "../../../assets/erp/1.webp";
+import ERP2 from "../../../assets/erp/2.webp";
+import ERP3 from "../../../assets/erp/3.webp";
+import ERP4 from "../../../assets/erp/4.webp";
+import ERP5 from "../../../assets/erp/5.webp";
 
-Software - ERP
+<p class="not-prose text-sm font-medium uppercase tracking-wider text-lead-text mb-2">Software · ERP</p>
 
-# Manthan - VIPS College IN-HOUSE ERP
-<pre>
+# Manthan: VIPS College In-House ERP
 
+Nov 2022 – Dec 2024
 
-
-</pre>
 ## Overview
 
-The in-house ERP system, "Manthan," developed for VIPS-TC College, is a comprehensive solution designed to streamline various administrative and academic processes for an organization with over 7,000 users. This enterprise resource planning software includes a range of modules tailored to the college's specific needs, such as faculty attendance and leave management, event scheduling with hall booking, and a learning management system (LMS) that supports student attendance, notes sharing, and assignment submissions. Integrated with hardware biometric machines, Manthan ensures accurate faculty attendance tracking. The system is accessible via multiple platforms, including a web app, Android app, and an admin dashboard.
+Manthan is the in-house ERP of Vivekananda Institute of Professional Studies (VIPS-TC), used by the college's 560+ faculty and staff. It brings together faculty attendance and leave management, event scheduling with hall booking, and a learning management system (LMS) for student attendance, notes and assignment submissions. It's available as a web app, an Android app and an admin dashboard.
 
-<pre>
+## What I built
 
-</pre>
-### Tech Stack Used:
-1. Web App <Icon name="logos:react" /> <Icon name="logos:vitejs" /> <Icon name="logos:sass" /> <Icon name="logos:typescript-icon" /> <Icon name="logos:firebase" />
-2. Android App <Icon name="logos:expo-icon" style="background: white; border-radius: 10px; padding: 1px;" /> <Icon name="logos:react" /> <Icon name="logos:typescript-icon" /> <Icon name="logos:firebase" />
-3. Admin Dashboard <Icon name="logos:nextjs-icon" style="background: white; border-radius: 100%;" /><Icon name="logos:typescript-icon" /> <Icon name="logos:firebase" />
-<pre>
+- **Event management**, end to end: a React UI on top of a Bun + Elysia + MongoDB API.
+- **An event-approval state machine** with per-department approver chains. Approvals are applied as atomic MongoDB updates, so stale approvals are rejected.
+- **The Firestore → MongoDB migration ETL.**
+- **LLM-powered faculty-profile autofill**, one of the other modules I contributed to.
+- **Attendance hardware prototypes:** a Raspberry Pi face-recognition kiosk (DeepFace, OpenCV) and an admin API that syncs ZKTeco biometric machines.
 
-</pre>
-### Some Screenshots:
+## Tech stack
 
-<Image src={ERP1} alt="ERP1" />
-<Image src={ERP2} alt="ERP2" />
-<Image src={ERP3} alt="ERP3" />
-<Image src={ERP4} alt="ERP4" />
-<Image src={ERP5} alt="ERP5" />
+1. Web app <Icon name="logos:react" /> <Icon name="logos:vitejs" /> <Icon name="logos:sass" /> <Icon name="logos:typescript-icon" />
+2. API <Icon name="vscode-icons:file-type-bun" /> <Icon name="elysia" /> <Icon name="logos:mongodb-icon" />
+3. Android app <Icon name="logos:expo-icon" style="background: white; border-radius: 10px; padding: 1px;" /> <Icon name="logos:react" /> <Icon name="logos:typescript-icon" /> <Icon name="logos:firebase" />
+4. Admin dashboard <Icon name="logos:nextjs-icon" style="background: white; border-radius: 100%;" /> <Icon name="logos:typescript-icon" /> <Icon name="logos:firebase" />
+
+## Screenshots
+
+<Image src={ERP1} alt="Manthan dashboard showing punch-in status, reminders and activities" />
+<Image src={ERP2} alt="Event calendar with shortcuts for creating events and reviewing pending approvals" />
+<Image src={ERP3} alt="Leave requests page with apply-leave and approval-request actions" />
+<Image src={ERP4} alt="Classes view with student attendance" />
+<Image src={ERP5} alt="Attendance overview charts for a class" />

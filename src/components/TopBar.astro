@@ -1,6 +1,4 @@
 ---
-import Right from "./icons/Right.astro";
-
 const routes: {
 	[key: string]: string;
 } = {
@@ -13,33 +11,28 @@ const routes: {
 const path = Astro.url.pathname;
 ---
 
-<div class="flex items-center justify-between py-4 mb-12 px-6 min-[480px]:px-0 min-[480px]:mb-20">
-  <img class="w-12 h-12" src="/favicon.svg" alt="logo" />
-  <div class="hidden items-center justify-between gap-10 min-[480px]:flex">
+<header class="flex items-center justify-between py-4 mb-12 px-2 min-[400px]:px-6 min-[480px]:px-0 min-[480px]:mb-20">
+  <a href="/" aria-label="Sparsh Kaushik, home" class="shrink-0">
+    <img class="w-10 h-10 min-[480px]:w-12 min-[480px]:h-12" src="/favicon.svg" alt="" />
+  </a>
+  <nav aria-label="Main" class="flex items-center justify-between gap-4 min-[380px]:gap-6 min-[480px]:gap-10">
     {
-      Object.keys(routes).map((route) => (
-        <a
-          class={`no-underline text-lead-text font-medium text-[16px] tracking-[0.75px] hover:text-text active:text-text ${
-            (
-              route === "Home"
-                ? path === routes[route]
-                : path.startsWith(routes[route])
-            )
-              ? "text-text!"
-              : ""
-          }`}
-          href={routes[route]}
-        >
-          {route}
-        </a>
-      ))
+      Object.keys(routes).map((route) => {
+        const active =
+          route === "Home" ? path === routes[route] : path.startsWith(routes[route]);
+        return (
+          <a
+            class:list={[
+              "no-underline font-medium text-sm min-[480px]:text-[16px] tracking-[0.75px] transition-colors hover:text-text active:text-text",
+              active ? "text-text" : "text-lead-text",
+            ]}
+            href={routes[route]}
+            aria-current={active ? "page" : undefined}
+          >
+            {route}
+          </a>
+        );
+      })
     }
-  </div>
-  {
-    path !== "/" && (
-      <a href="/" class="block min-[480px]:hidden">
-        <Right class="w-10 h-10 rotate-180 bg-text/10 p-2 rounded-full" />
-      </a>
-    )
-  }
-</div>
+  </nav>
+</header>

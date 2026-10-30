@@ -15,165 +15,247 @@ const errors = {
 	general: "",
 };
 
+// Re-filled into the form when validation fails, so visitors don't lose what they typed.
+const values = {
+	name: "",
+	email: "",
+	subject: "",
+	message: "",
+};
+
 let success = false;
 
 if (Astro.request.method === "POST") {
 	try {
-		const headers = Astro.request.headers;
-		const origin = headers.get("origin");
+		const origin = Astro.request.headers.get("origin");
 		const allowedDomain = "https://sparshkaushik.com";
 
 		if (!(origin && origin.startsWith(allowedDomain))) {
 			errors.general = "Invalid request origin.";
-			return;
-		}
-		const data = await Astro.request.formData();
-		const name = data.get("name");
-		const email = data.get("email");
-		const subject = data.get("subject");
-		const message = data.get("message");
-		if (typeof name !== "string" || name.length < 3) {
-			errors.name = "Name must be at least 3 characters long";
-		}
-		if (
-			typeof email !== "string" ||
-			!email.match(
-				/[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/,
-			)
-		) {
-			errors.email = "Email must be valid";
-		}
-		if (typeof subject !== "string" || subject.length < 3) {
-			errors.subject = "Subject must be at least 3 characters long";
-		}
-		if (typeof message !== "string" || message.length < 10) {
-			errors.message = "Message must be at least 10 characters long";
-		}
-		if (!Object.values(errors).some((error) => error.length > 0)) {
-			await fetch(
-				`https://api.telegram.org/bot${import.meta.env.TOKEN}/sendMessage?` +
-					new URLSearchParams({
-						chat_id: "-649113731",
-						text: `New Contact Form Submission on \n\n
+		} else {
+			const data = await Astro.request.formData();
+			const field = (key: keyof typeof values) => {
+				const value = data.get(key);
+				return typeof value === "string" ? value.trim() : "";
+			};
+			values.name = field("name");
+			values.email = field("email");
+			values.subject = field("subject");
+			values.message = field("message");
+
+			if (values.name.length < 3) {
+				errors.name = "Name must be at least 3 characters long";
+			}
+			if (
+				!values.email.match(
+					/[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/,
+				)
+			) {
+				errors.email = "Email must be valid";
+			}
+			if (values.subject.length < 3) {
+				errors.subject = "Subject must be at least 3 characters long";
+			}
+			if (values.message.length < 10) {
+				errors.message = "Message must be at least 10 characters long";
+			}
+			if (!Object.values(errors).some((error) => error.length > 0)) {
+				const response = await fetch(
+					`https://api.telegram.org/bot${import.meta.env.TOKEN}/sendMessage?` +
+						new URLSearchParams({
+							chat_id: "-649113731",
+							text: `New Contact Form Submission on \n\n
 Hallo , \n
-Name: ${name} \n
-Email: ${email} \n
-Subject: ${subject} \n
-Message: ${message} \n\n
+Name: ${values.name} \n
+Email: ${values.email} \n
+Subject: ${values.subject} \n
+Message: ${values.message} \n\n
 Client Address: ${Astro.clientAddress} \n
-Other Info: ${JSON.stringify(Astro.request)} \n`,
-					}).toString(),
-			)
-				.then(() => {
+User Agent: ${Astro.request.headers.get("user-agent") ?? "unknown"} \n`,
+						}).toString(),
+				);
+				if (response.ok) {
 					success = true;
-				})
-				.catch((error) => {
-					errors.general = String(error);
-				});
+					values.name = values.email = values.subject = values.message = "";
+				} else {
+					console.error("Telegram sendMessage failed", response.status, await response.text());
+					errors.general =
+						"Your message couldn't be sent. Please try again, or email me directly.";
+				}
+			}
 		}
 	} catch (error) {
-		if (error instanceof Error) {
-			errors.general = "Something went wrong. Please try again later.";
-			console.error(error);
-		}
+		errors.general = "Something went wrong. Please try again later.";
+		console.error(error);
 	}
 }
+
+const socials = [
+	{
+		href: "mailto:contact@sparshkaushik.com",
+		icon: "mdi:email",
+		label: "Mail",
+		value: "contact@sparshkaushik.com",
+	},
+	{
+		href: "https://linkedin.com/in/sparshkaushik",
+		icon: "mdi:linkedin",
+		label: "LinkedIn",
+		value: "Sparsh Kaushik",
+	},
+	{
+		href: "https://github.com/SparshKaushik",
+		icon: "mdi:github",
+		label: "Github",
+		value: "@SparshKaushik",
+	},
+	{
+		href: "https://t.me/sparshkaushik",
+		icon: "ic:outline-telegram",
+		label: "Telegram",
+		value: "@SparshKaushik",
+	},
+	{
+		href: "https://twitter.com/donothavethis",
+		icon: "mdi:twitter",
+		label: "Twitter",
+		value: "@donothavethis",
+	},
+];
+
+const fieldError = "self-start text-error font-medium text-sm mt-1.5 empty:mt-0 mb-4";
 ---
 
-<Layout title="Contact">
-  <script
-    slot="head"
-    src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+<Layout
+  title="Contact · Sparsh Kaushik"
+  description="Get in touch with Sparsh Kaushik by email, LinkedIn, GitHub, Telegram or the contact form."
+>
   <main class="w-full grid grid-cols-1 px-4 gap-8 md:grid-cols-[2fr_3fr] md:px-0">
     <div class="flex flex-col gap-4">
-      <div class="text-2xl font-semibold text-text tracking-[0.1rem]">My Socials</div>
-      <div class="flex items-center gap-4">
-        <SocialButton href="mailto:contact@sparshkaushik.com">
-          <Icon name="mdi:email" class="w-8 h-8" />
-        </SocialButton>
-        <div class="flex flex-col">
-          <span class="text-[1.15rem] font-medium">Mail</span>
-          <span class="text-[1.15rem] font-medium text-text!">contact@sparshkaushik.com</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-4">
-        <SocialButton href="https://linkedin.com/in/sparshkaushik">
-          <Icon name="mdi:linkedin" class="w-8 h-8" />
-        </SocialButton>
-        <div class="flex flex-col">
-          <span class="text-[1.15rem] font-medium">LinkedIn</span>
-          <span class="text-[1.15rem] font-medium text-text!">Sparsh Kaushik</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-4">
-        <SocialButton href="https://github.com/SparshKaushik">
-          <Icon name="mdi:github" class="w-8 h-8" />
-        </SocialButton>
-        <div class="flex flex-col">
-          <span class="text-[1.15rem] font-medium">Github</span>
-          <span class="text-[1.15rem] font-medium text-text!">@SparshKaushik</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-4">
-        <SocialButton href="https://t.me/sparshkaushik">
-          <Icon name="ic:outline-telegram" class="w-8 h-8" />
-        </SocialButton>
-        <div class="flex flex-col">
-          <span class="text-[1.15rem] font-medium">Telegram</span>
-          <span class="text-[1.15rem] font-medium text-text!">@SparshKaushik</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-4">
-        <SocialButton href="https://twitter.com/donothavethis">
-          <Icon name="mdi:twitter" class="w-8 h-8" />
-        </SocialButton>
-        <div class="flex flex-col">
-          <span class="text-[1.15rem] font-medium">Twitter</span>
-          <span class="text-[1.15rem] font-medium text-text!">@donothavethis</span>
-        </div>
-      </div>
+      <h1 class="text-2xl font-semibold text-text tracking-[0.1rem]">My Socials</h1>
+      {
+        socials.map((social) => {
+          const external = social.href.startsWith("http");
+          return (
+            <a
+              href={social.href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              class="group flex items-center gap-4 max-md:min-w-0"
+            >
+              <SocialButton as="span">
+                <Icon name={social.icon} class="w-8 h-8" aria-hidden="true" />
+              </SocialButton>
+              <span class="flex min-w-0 flex-col">
+                <span class="text-[1.15rem] font-medium">{social.label}</span>
+                <span class="text-[1.15rem] font-medium text-text! max-md:[overflow-wrap:anywhere] group-hover:underline underline-offset-4">
+                  {social.href.startsWith("mailto:") ? (
+                    <Fragment>{social.value.split("@")[0]}@<wbr />{social.value.split("@")[1]}</Fragment>
+                  ) : (
+                    social.value
+                  )}
+                </span>
+              </span>
+            </a>
+          );
+        })
+      }
     </div>
-    <InfoBox as="form" class="relative flex flex-col p-8 px-10" method="post">
+    <InfoBox as="form" id="contact-form" class="relative flex flex-col p-8 px-10" method="post">
       <div class="absolute top-0 right-9.75 h-[3.2rem] border-r-2 border-accent"></div>
       <div class="absolute top-0 right-6 h-[2.8rem] border-r border-accent"></div>
       <div class="absolute top-12 right-4">
-        <Icon name="ph:star-four" class="w-12 h-12 text-accent" />
+        <Icon name="ph:star-four" class="w-12 h-12 text-accent" aria-hidden="true" />
       </div>
       <div class="absolute top-11 right-4">
-        <Icon name="ph:star-four" class="w-4.5 h-4.5 text-accent" />
+        <Icon name="ph:star-four" class="w-4.5 h-4.5 text-accent" aria-hidden="true" />
       </div>
-      <!-- <div class="bg">
-        <img src="bg2.svg" />
-      </div> -->
-      <div class="self-start text-[1.7rem] font-semibold text-text tracking-[0.1rem] mb-4">Contact Me</div>
+      <h2 class="self-start text-[1.7rem] font-semibold text-text tracking-[0.1rem] mb-4">Contact Me</h2>
       {
         success && (
-          <div class="self-start font-medium">
+          <div class="self-start font-medium text-text mb-4" role="status">
             Your message has been sent successfully! I will get back to you
             soon.
           </div>
         )
       }
-      <div class="self-start text-error font-medium mb-4">{errors.general.length > 0 && errors.general}</div>
+      <div class="self-start text-error font-medium mb-4" role="alert">{errors.general}</div>
+
+      <label for="contact-name" class="sr-only">Name</label>
       <div class="w-full flex items-stretch">
-        <input type="text" name="name" placeholder="Name" />
+        <input
+          id="contact-name"
+          type="text"
+          name="name"
+          placeholder="Name"
+          autocomplete="name"
+          required
+          minlength="3"
+          value={values.name}
+          aria-invalid={errors.name ? "true" : undefined}
+          aria-describedby="contact-name-error"
+        />
       </div>
-      <div class="self-start text-error font-medium mb-4">{errors.name.length > 0 && errors.name}</div>
+      <div id="contact-name-error" class={fieldError}>{errors.name}</div>
+
+      <label for="contact-email" class="sr-only">Email</label>
       <div class="w-full flex items-stretch">
-        <input type="email" name="email" placeholder="Email" />
+        <input
+          id="contact-email"
+          type="email"
+          name="email"
+          placeholder="Email"
+          autocomplete="email"
+          required
+          value={values.email}
+          aria-invalid={errors.email ? "true" : undefined}
+          aria-describedby="contact-email-error"
+        />
       </div>
-      <div class="self-start text-error font-medium mb-4">{errors.email.length > 0 && errors.email}</div>
+      <div id="contact-email-error" class={fieldError}>{errors.email}</div>
+
+      <label for="contact-subject" class="sr-only">Subject</label>
       <div class="w-full flex items-stretch">
-        <input type="text" name="subject" placeholder="Subject" />
+        <input
+          id="contact-subject"
+          type="text"
+          name="subject"
+          placeholder="Subject"
+          required
+          minlength="3"
+          value={values.subject}
+          aria-invalid={errors.subject ? "true" : undefined}
+          aria-describedby="contact-subject-error"
+        />
       </div>
-      <div class="self-start text-error font-medium mb-4">{errors.subject.length > 0 && errors.subject}</div>
+      <div id="contact-subject-error" class={fieldError}>{errors.subject}</div>
+
+      <label for="contact-message" class="sr-only">Message</label>
       <div class="w-full flex items-stretch h-full">
-        <textarea name="message" placeholder="Message"></textarea>
+        <textarea
+          id="contact-message"
+          name="message"
+          placeholder="Message"
+          required
+          minlength="10"
+          aria-invalid={errors.message ? "true" : undefined}
+          aria-describedby="contact-message-error">{values.message}</textarea>
       </div>
-      <div class="self-start text-error font-medium mb-0 mt-8">
-        {errors.message.length > 0 && errors.message}
-      </div>
-      <Button type="submit" class="mt-4 w-full border-none rounded-[10px] py-4 px-7.5">Send</Button>
+      <div id="contact-message-error" class={fieldError}>{errors.message}</div>
+
+      <Button type="submit" class="mt-4 w-full border-none rounded-[10px] py-4 px-7.5 disabled:opacity-60 disabled:cursor-wait">Send</Button>
     </InfoBox>
   </main>
 </Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const form = document.querySelector<HTMLFormElement>("#contact-form");
+    form?.addEventListener("submit", () => {
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+      if (!button) return;
+      button.disabled = true;
+      button.textContent = "Sending…";
+    });
+  });
+</script>

@@ -4,41 +4,56 @@ import Right from "./icons/Right.astro";
 
 interface Props {
 	href: string;
+	/** Accessible name; icon-only links have no other text. */
+	label: string;
 	variant?: "default" | "free" | "top";
 	icon?: "arrow" | "link";
 	small?: boolean;
+	/** Make the whole card (nearest positioned ancestor) clickable through this link. */
+	stretch?: boolean;
 	class?: string;
 }
 
 const {
 	href,
+	label,
 	variant = "default",
 	icon = "arrow",
 	small = false,
+	stretch = false,
 	class: className = "",
 } = Astro.props;
 
 const positionClasses = {
 	default: "absolute right-4 bottom-4 md:right-8 md:bottom-8",
-	free: "static",
+	free: "relative",
 	top: "absolute right-4 top-8 bottom-auto md:right-8",
 };
 
+const external = /^https?:\/\//.test(href);
+const accessibleName = external ? `${label} (opens in new tab)` : label;
 const iconSize = small ? "w-6 h-6" : "w-8 h-8";
+const iconClasses = [
+	"stroke-secondary-text transition-[stroke] duration-200 group-hover/arrow:stroke-text",
+	iconSize,
+];
 ---
 
 <a
   href={href}
+  aria-label={accessibleName}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
   class:list={[
-    'arrow',
-    'transition-all duration-100 p-0 px-2 flex items-center gap-2',
-    positionClasses[variant],
+    'arrow group/arrow',
+    stretch
+      ? // The link's ::after covers the card, so clicking anywhere on it follows this link.
+        "stretched-link static after:absolute after:inset-0 after:rounded-[30px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[3px] focus-visible:after:outline-accent"
+      : ['flex transition-all duration-100 p-0 px-2', positionClasses[variant]],
     className,
   ]}
 >
-  {icon === 'arrow' ? (
-    <Right class:list={['stroke-secondary-text hover:stroke-text', iconSize]} />
-  ) : (
-    <LinkIcon class:list={['stroke-secondary-text hover:stroke-text', iconSize]} />
-  )}
+  <span class:list={['flex items-center gap-2', stretch && ['p-0 px-2', positionClasses[variant]]]}>
+    {icon === 'arrow' ? <Right class:list={iconClasses} /> : <LinkIcon class:list={iconClasses} />}
+  </span>
 </a>

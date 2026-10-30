@@ -1,9 +1,10 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
   --color-text: #fff;
   --color-secondary-text: #9f9f9f;
-  --color-lead-text: #676767;
+  --color-lead-text: #808080;
   --color-bg: #0f0f0f;
   --color-accent: #fbae3c;
   --color-content-text: #ddd;
@@ -14,24 +15,11 @@
   --font-poppins: "Poppins", sans-serif;
 }
 
-:root {
-    --text-color: #fff;
-    --secondary-text-color: #9f9f9f;
-    --lead-text-color: #676767;
-    --bg-color: #0f0f0f;
-    --accent-color: #fbae3c;
-}
-
 @layer base {
-  * {
-    transition-property: all;
-    transition-duration: 300ms;
-  }
-
   html {
     font-family: var(--font-poppins);
-    background-color: var(--bg-color);
-    color: var(--secondary-text-color);
+    background-color: var(--color-bg);
+    color: var(--color-secondary-text);
     background-size: 224px;
   }
 
@@ -56,15 +44,19 @@
 
   a {
     text-decoration: none !important;
-    color: var(--secondary-text-color);
+    color: var(--color-secondary-text);
     cursor: pointer;
   }
 
   button {
-    outline: none;
     border: none;
     background: none;
     cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
   input, textarea {
@@ -75,7 +67,7 @@
     border-radius: 10px;
     padding: 1rem 1.5rem;
     font-size: 14px;
-    color: var(--text-color);
+    color: var(--color-text);
   }
 
   textarea {
@@ -85,21 +77,20 @@
   code {
      font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 @layer components {
   /* Project details page styles for MDX content */
   .project-details {
     @apply relative w-full flex flex-col text-content-text;
-  }
-
-  .project-details h1,
-  .project-details h2,
-  .project-details h3,
-  .project-details h4,
-  .project-details h5,
-  .project-details h6 {
-    @apply m-0 text-text;
   }
 
   .project-details a:not(.arrow):not(.back-button) {
@@ -111,10 +102,10 @@
   }
 
   .project-details li svg {
-     @apply ml-2 -mb-[0.2rem] w-[18px] h-[18px];
+     @apply inline-block ml-2 -mb-[0.2rem] w-[18px] h-[18px];
   }
 
   .project-details img {
-    @apply w-full h-full object-contain my-4;
+    @apply w-full h-full object-contain my-4 rounded-2xl;
   }
 }
