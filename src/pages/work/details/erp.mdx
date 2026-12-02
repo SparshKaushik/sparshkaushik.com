@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/ProjectDetailsLayout.astro
 title: Manthan
-description: Manthan is the in-house ERP of Vivekananda Institute of Professional Studies. Sparsh built its event management and approval workflow.
+description: Manthan is the in-house ERP of Vivekananda Institute of Professional Studies. Sparsh built its events platform, leave features and attendance kiosks.
 ---
 
 import { Icon } from 'astro-icon/components';
@@ -26,9 +26,10 @@ Manthan is the in-house ERP of Vivekananda Institute of Professional Studies (VI
 
 - **Event management**, end to end: a React UI on top of a Bun + Elysia + MongoDB API.
 - **An event-approval state machine** with per-department approver chains. Approvals are applied as atomic MongoDB updates, so stale approvals are rejected.
+- **A redesigned events module:** a multi-view calendar, a hall-availability checker, and server-side pagination with React Query.
 - **The Firestore → MongoDB migration ETL.**
-- **LLM-powered faculty-profile autofill**, one of the other modules I contributed to.
-- **Attendance hardware prototypes:** a Raspberry Pi face-recognition kiosk (DeepFace, OpenCV) and an admin API that syncs ZKTeco biometric machines.
+- **Leave and faculty-profile features:** compensatory leave, overlap checks, a management dashboard with monthly reports, Excel bulk import and LLM-powered profile autofill.
+- **Biometric attendance kiosks:** Raspberry Pi kiosks (face recognition with DeepFace and OpenCV, later fingerprint) with one-command fleet deploys, and an admin API that syncs ZKTeco biometric machines into the ERP.
 
 ## Tech stack
 

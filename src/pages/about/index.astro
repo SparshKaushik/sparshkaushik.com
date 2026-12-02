@@ -30,6 +30,8 @@ const technologies: { category: string; items: Technology[] }[] = [
 			{ name: "Next.js", icon: "simple-icons:nextdotjs", class: "text-text" },
 			{ name: "React Native", icon: "logos:react" },
 			{ name: "Expo", icon: "vscode-icons:file-type-light-expo" },
+			{ name: "React Router", icon: "logos:react-router", class: "text-text" },
+			{ name: "Vite", icon: "logos:vitejs" },
 			{ name: "TanStack Query", icon: "react-query" },
 			{ name: "Legend State", icon: "legendstate" },
 			{ name: "Zustand", icon: "mdi:teddy-bear", class: "text-[#c58b5b]" },
@@ -46,6 +48,7 @@ const technologies: { category: string; items: Technology[] }[] = [
 			{ name: "NodeJS", icon: "logos:nodejs-icon" },
 			{ name: "Bun", icon: "vscode-icons:file-type-bun" },
 			{ name: "ElysiaJS", icon: "elysia" },
+			{ name: "Effect", icon: "logos:effect-icon", class: "text-text" },
 			{ name: "Express", icon: "simple-icons:express", class: "text-text" },
 			{ name: "Flask", icon: "flask-light" },
 			{ name: "PostgreSQL", icon: "logos:postgresql" },
@@ -67,6 +70,7 @@ const technologies: { category: string; items: Technology[] }[] = [
 			{ name: "Cloudflare", icon: "logos:cloudflare-icon" },
 			{ name: "GitHub Actions", icon: "logos:github-actions" },
 			{ name: "EAS", icon: "simple-icons:expo", class: "text-text" },
+			{ name: "PostHog", icon: "logos:posthog-icon" },
 			{ name: "Linux", icon: "logos:linux-tux" },
 			{ name: "Git", icon: "logos:git-icon" },
 			{ name: "GitHub", icon: "mdi:github", class: "text-text" },
@@ -96,9 +100,12 @@ const experience: {
 				title: "Software Engineer",
 				period: "Jul 2025 – Present",
 				points: [
-					"Lead frontend for newsa.in, a marketplace for pre-loved kids' gear.",
-					"Built its iOS/Android app from scratch in Expo React Native, and its Next.js storefront.",
-					"Shipped checkout, in-app chat, seller payouts and user verification.",
+					"Lead frontend for newsa.in, a C2C marketplace for quality secondhand items.",
+					"Built its iOS/Android app from scratch in Expo React Native, plus the Next.js storefront and admin tools.",
+					"Designed AI moderation that reviews every listing's photos and text before it goes live.",
+					"Re-architected photo uploads and image processing, and made feeds and app startup much faster.",
+					"Delivered checkout, shipping, chat with offers, reviews, seller payouts and ID verification.",
+					"Created an in-house component library for a dark-theme redesign, and wrote Swift/Kotlin native modules.",
 					"Own app releases, over-the-air updates and CI/CD.",
 				],
 			},
@@ -106,7 +113,7 @@ const experience: {
 				title: "Software Engineer (Intern)",
 				period: "Jan 2025 – Jul 2025",
 				points: [
-					"Built the Next.js frontend for Newsa's AI shopping assistant, including sign-in.",
+					"Developed the Next.js frontend for Newsa's AI shopping assistant and wrote its LLM prompts.",
 				],
 			},
 		],
@@ -119,7 +126,7 @@ const experience: {
 				title: "Software Engineer (Intern)",
 				period: "Jul 2024 – Aug 2024",
 				points: [
-					"Built Trailguard AI's web and mobile apps: live camera feeds, analytics and device monitoring.",
+					"Implemented Trailguard AI's web and mobile apps: live camera feeds, analytics and device monitoring.",
 				],
 			},
 		],
@@ -132,9 +139,10 @@ const experience: {
 				title: "Full Stack Engineer",
 				period: "Nov 2022 – Dec 2024",
 				points: [
-					"Built event management and approval workflows for Manthan, the college's in-house ERP.",
-					"Migrated its data from Firebase to MongoDB.",
-					"Prototyped face-recognition attendance hardware.",
+					"Engineered the events platform for Manthan, the college's in-house ERP, with department approval chains and hall-clash checks.",
+					"Redesigned the events module and migrated it from Firebase to MongoDB.",
+					"Added leave management and faculty-profile features, including LLM profile autofill.",
+					"Built and deployed biometric attendance kiosks, and synced the college's attendance machines into the ERP.",
 				],
 			},
 		],
@@ -159,7 +167,7 @@ const education = [
 		period: "2021 – 2025",
 		title: "B.Tech. in Artificial Intelligence & Machine Learning",
 		school: "Vivekananda Institute of Professional Studies, Delhi",
-		note: "Member of the C.O.D.E. technical society and the college's ERP team.",
+		note: "President of the C.O.D.E. technical society, and part of the college's ERP team.",
 	},
 	{
 		period: "2021",
@@ -205,13 +213,14 @@ const sectionTitle = "text-2xl font-medium text-text mt-12 mb-6 first:mt-0";
         <h2 class={sectionTitle}>About Me</h2>
         <p class="text-base font-normal">
           I'm a software engineer who builds web and mobile products end to end.
-          At Circec Solutions I lead frontend for newsa.in, a marketplace for
-          pre-loved kids' gear. I built its iOS/Android app from scratch in Expo
-          React Native, built its Next.js storefront, and own its release
+          At Circec Solutions I lead frontend for newsa.in, a C2C marketplace
+          for quality secondhand items. I built its iOS/Android app from scratch
+          in Expo React Native, built its Next.js storefront, and own its release
           pipeline.
         </p>
         <p class="text-base font-normal mt-4">
-          Before that I built Manthan, VIPS's in-house ERP, and Trailguard AI's
+          Before that I built the events platform and attendance kiosks for
+          Manthan, VIPS's in-house ERP, and Trailguard AI's
           web and mobile apps at Nightjar. I'm comfortable across the stack,
           from database design to deployment. I love Bun BTW.
         </p>
