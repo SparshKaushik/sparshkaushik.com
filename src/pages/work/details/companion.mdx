@@ -16,7 +16,7 @@ Sep 2026 – present · Source is private
 
 ## Overview
 
-Companion is a small touchscreen that sits next to my keyboard. It runs on a Raspberry Pi Zero with a 3.5" 480×320 ILI9486 resistive-touch LCD, turned to portrait, and shows what I would otherwise keep checking in other windows: the time, weather and indoor/outdoor air quality, my live AI coding-agent sessions, today's token usage and how fast I'm using up my Claude and Codex limits, and what my Mac is playing, with touch controls. When a session finishes or needs input, the whole card turns into a nudge.
+Companion is a small touchscreen next to my keyboard: a Raspberry Pi Zero with a 3.5" 480×320 ILI9486 resistive-touch LCD, turned to portrait. It shows the time, weather and indoor/outdoor air quality, my live AI coding-agent sessions, today's token usage and Claude/Codex limits, and what my Mac is playing, with touch controls. When a session finishes or needs input, the whole card becomes a nudge.
 
 There is no browser on the Pi. The UI is a native [Exact](https://github.com/expo/exact) app, fed by a Bun service on the Pi, a Swift menu-bar app on the Mac and a small API with a web dashboard.
 
@@ -30,32 +30,30 @@ Rendered by the real Exact binary at the panel's native 320×480, using test dat
 
 <ArchitectureDiagram />
 
-- **Pi display.** A native Exact (Rust + Hermes) app that draws a 320×480 portrait layout, rotated into the landscape panel. It reads an atomically written display.json snapshot once a second. If the data service stops, the clock keeps running and the status row shows offline.
-- **Pi data service.** Bun. It holds the device credential, follows the API over a bootstrap call and cursor-resumable server-sent events, reads the local sensors, owns the touch panel and writes the display snapshot every second.
-- **Mac menu-bar app.** Swift. It reports presence, battery and Now Playing from a media-control stream, smoothed so track changes and player handoffs don't flicker, with album art cached by content hash.
-- **API.** Bun + Elysia + libSQL, deployed with Docker Compose. It tracks coding sessions, usage and limits, device observations and outdoor air, and streams changes as replayable events. The Pi and the Mac each have their own token; the dashboard uses HttpOnly admin sessions.
-- **Dashboard.** React + shadcn/ui, for location, time zone, quiet hours, milestones and connected machines. Request and event types are shared across every part through one contracts package.
+- **Pi display.** A native Exact (Rust + Hermes) app drawing a 320×480 portrait layout, rotated into the landscape panel. It reads an atomically written display.json once a second; if the data service stops, the clock keeps running and the status row shows offline.
+- **Pi data service.** Bun. It follows the API over cursor-resumable server-sent events, reads the local sensors, owns the touch panel and writes the display snapshot every second.
+- **Mac menu-bar app.** Swift. It reports presence, battery and Now Playing, smoothed so track changes and player handoffs don't flicker, with album art cached by content hash.
+- **API.** Bun + Elysia + libSQL on Docker Compose. It tracks sessions, usage and limits, devices and outdoor air, and streams changes as replayable events, with separate Pi and Mac tokens and HttpOnly admin sessions.
+- **Dashboard.** React + shadcn/ui for location, quiet hours, milestones and connected machines. Types are shared across every part through one contracts package.
 
 ## Mac ↔ Pi: Encrypted, Two Paths
 
-The Mac sends every state report to the API and, when the Pi is in range, straight to the Pi over Bluetooth LE. The desk keeps working without Wi-Fi or the API, and play/pause shows up instantly.
+The Mac sends each state report to the API and, when the Pi is in range, straight to it over Bluetooth LE, so the desk works without Wi-Fi and play/pause shows up instantly.
 
 - **Roles chosen for the radio.** The Pi is the GATT peripheral and only advertises; the Mac is the central. The Pi Zero shares one chip between Wi-Fi and Bluetooth, so it never scans.
-- **No OS-level pairing.** Each frame is AES-256-GCM with a random 12-byte nonce. The key is derived from the Mac's token with HMAC-SHA256; the API stores only a hash of the token and hands the derived key to the Pi.
-- **Bound to a direction.** Reports and commands use different associated data, so a captured frame can't be replayed the other way. A report must be newer than the last one accepted from either path; a command has a unique ID and expires after 10 seconds.
-- **Chunked framing.** Frames are split across GATT writes and notifications behind a three-byte message/index/count header, sized to the link. Commands fit the smallest ATT MTU.
-- **Two paths, first wins.** Tapping previous, play/pause or next updates the screen optimistically and sends the command both as a BLE notification and through the API, which the Mac long-polls. The Mac runs whichever copy of an ID arrives first and drops the other.
+- **No OS-level pairing.** Frames are AES-256-GCM with a random 12-byte nonce, keyed by HMAC-SHA256 from the Mac's token. The API stores only a hash of the token and hands the derived key to the Pi.
+- **Replay-safe.** Reports and commands use different associated data, so a frame can't be replayed the other way. Reports must be newer than the last accepted one; commands carry a unique ID and expire after 10 seconds.
+- **Two paths, first wins.** A tap on previous, play/pause or next updates the screen optimistically and sends the command both as a BLE notification and through the API, which the Mac long-polls. The Mac runs the first copy of each ID and drops the other.
 
-Album art goes through the API only: 5–10 KB bursts over Bluetooth would starve the Pi's Wi-Fi.
+Frames are chunked across GATT writes and notifications behind a three-byte header. Album art goes through the API only, since 5–10 KB bursts over Bluetooth would starve the Pi's Wi-Fi.
 
 ## Hardware and Touch
 
-- **My own touch handling.** Exact runs with input disabled; the data service reads the resistive panel through Linux evdev and decides what a touch does, so a tap re-renders immediately. Presses are debounced (a lift counts only after 150 ms off the glass), and the playback buttons get 80×56 px touch zones.
-- **On-device calibration.** Holding anywhere for 5 seconds starts calibration: five crosses, a fit check, then a test screen that shows where each tap lands. The mapping is stored outside the releases, so it survives deploys and reboots.
-- **Glance rotation.** Cards rotate every 8 seconds; a tap pauses on the current card for up to 5 minutes.
-- **Sensors.** Indoor PM2.5 from a Xiaomi air purifier over local miIO, outdoor PM2.5 from aqi.in, METAR weather with an Open-Meteo fallback, phone presence through a root-owned Bluetooth probe, PlayStation presence by unicast discovery, and Pi health (temperature, throttling, Wi-Fi, load).
-- **Pixel art.** Weather icons, the sun arc and notification art are dithered pixel art drawn by a script for the panel.
-- **Safe deploys.** Releases are rsynced to the Pi and switched in by a root-owned script that restarts both services, checks them and rolls back on failure.
+- **My own touch handling.** Exact runs with input disabled; the data service reads the resistive panel through evdev, so a tap re-renders immediately. Presses are debounced, and the playback buttons get 80×56 px touch zones.
+- **On-device calibration.** Holding anywhere for 5 seconds starts a five-point calibration with a fit check and a tap test. The mapping survives deploys and reboots.
+- **Sensors.** Indoor PM2.5 from a Xiaomi air purifier over local miIO, outdoor PM2.5 from aqi.in, METAR weather, Bluetooth phone presence, PlayStation presence and Pi health.
+- **Pixel art.** Weather icons, the sun arc and notification art are dithered pixel art drawn by a script.
+- **Safe deploys.** Releases are rsynced to the Pi and switched in by a script that restarts both services, checks them and rolls back on failure.
 
 ## Tech stack
 
