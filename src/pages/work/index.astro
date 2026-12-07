@@ -10,6 +10,7 @@ import NewsaCoverImage from "../../assets/newsa/cover.webp";
 import NightJarCoverImage from "../../assets/nightjar/cover.webp";
 import SortinNewsaCoverImage from "../../assets/sortin/newsa.webp";
 import ArrowLink from "../../components/ArrowLink.astro";
+import { availableScreens } from "../../components/companion/screens";
 
 import InfoBox from "../../components/InfoBox.astro";
 import Layout from "../../layouts/Layout.astro";
@@ -110,10 +111,32 @@ const stacks = {
 		title: "MongoDB",
 		link: "https://www.mongodb.com/",
 	},
+	raspberrypi: {
+		name: "logos:raspberry-pi",
+		title: "Raspberry Pi",
+		link: "https://www.raspberrypi.com/",
+	},
+	rust: {
+		name: "logos:rust",
+		title: "Rust",
+		link: "https://www.rust-lang.org/",
+	},
+	swift: {
+		name: "logos:swift",
+		title: "Swift",
+		link: "https://www.swift.org/",
+	},
 };
 
-const projects: {
-	image: ImageMetadata;
+/** Pi screens shown side by side as the Companion card's cover. */
+const companionCover = ["now-playing", "limits", "input"].flatMap((name) => {
+	const screen = availableScreens.find((s) => s.name === name);
+	return screen ? [screen.image] : [];
+});
+
+type Project = {
+	/** Cover screenshot, or several portrait screens drawn side by side. */
+	image: ImageMetadata | ImageMetadata[];
 	stackIcons: {
 		name: string;
 		title: string;
@@ -126,7 +149,9 @@ const projects: {
 	/** Live (or archived) site. */
 	appLink?: string;
 	stores?: { appStore: string; playStore: string };
-}[] = [
+};
+
+const projects: Project[] = [
 	{
 		image: NewsaCoverImage,
 		stackIcons: [
@@ -192,6 +217,26 @@ const projects: {
 		title: "Trailguard AI - Nightjar",
 		appLink: "https://web.archive.org/web/20250331120242/https://www.nightjar.in/",
 	},
+	// Shown once the Pi screen captures are in src/assets/companion/.
+	...(companionCover.length === 3
+		? [
+				{
+					image: companionCover,
+					stackIcons: [
+						stacks.raspberrypi,
+						stacks.rust,
+						stacks.bun,
+						stacks.typescript,
+						stacks.swift,
+						stacks.elysia,
+						stacks.react,
+					],
+					lead: "Personal Project",
+					title: "Companion",
+					link: "/work/details/companion",
+				} satisfies Project,
+			]
+		: []),
 	{
 		image: ExpenseCoverImage,
 		stackIcons: [
@@ -270,10 +315,22 @@ const projects: {
         projects.map((project) => (
           <InfoBox class="items-start! flex flex-col justify-between gap-4 p-6!">
             <div class="relative w-full">
-              <Image src={project.image} alt={`${project.title} screenshot`} class="w-full rounded-2xl object-cover object-left" />
+              {Array.isArray(project.image) ? (
+                <div class="w-full aspect-[2/1] rounded-2xl bg-[#050505] ring-1 ring-white/10 flex items-center justify-center gap-[4%] py-[5%]">
+                  {project.image.map((screen, i) => (
+                    <Image
+                      src={screen}
+                      alt={i === 0 ? `${project.title} screens` : ""}
+                      class="h-full w-auto rounded-md [image-rendering:pixelated]"
+                    />
+                  ))}
+                </div>
+              ) : (
+                <Image src={project.image} alt={`${project.title} screenshot`} class="w-full rounded-2xl object-cover object-left" />
+              )}
               <div class="absolute z-10 -bottom-4 right-2 flex items-center gap-2.5 lg:gap-2 p-2 bg-overlay rounded-lg">
                 {project.stackIcons.map((icon) => {
-                  const iconClass = `w-5 h-5 ${icon.name === "logos:nextjs-icon" ? "bg-text rounded-full" : ""} ${icon.name.startsWith("simple-icons:") ? "text-text" : ""}`;
+                  const iconClass = `w-5 h-5 ${icon.name === "logos:nextjs-icon" || icon.name === "logos:rust" ? "bg-text rounded-full" : ""} ${icon.name.startsWith("simple-icons:") ? "text-text" : ""}`;
                   return icon.link ? (
                     <a
                       href={icon.link}

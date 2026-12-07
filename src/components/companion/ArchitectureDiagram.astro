@@ -1,0 +1,69 @@
+---
+const boxes = [
+	{ x: 16, y: 16, title: "S5 machines · aqi.in", sub: "sessions, usage, outdoor air", w: 200 },
+	{ x: 264, y: 16, title: "Dashboard", sub: "React · shadcn/ui", w: 200 },
+	{ x: 110, y: 128, title: "API", sub: "Bun · Elysia · libSQL", w: 260 },
+	{ x: 16, y: 268, title: "Mac menu-bar app", sub: "Swift · Now Playing", w: 184 },
+	{ x: 280, y: 268, title: "Pi data service", sub: "Bun · sensors · touch", w: 184 },
+	{ x: 16, y: 396, title: "Desk sensors", sub: "purifier · phone · console", w: 184 },
+	{ x: 280, y: 396, title: "Pi display", sub: "Exact · 320×480", w: 184 },
+];
+const h = 56;
+---
+
+<figure class="not-prose my-8">
+  <div class="rounded-[30px] ring-1 ring-white/10 bg-white/[0.02] p-4 sm:p-6">
+    <svg
+      viewBox="0 0 480 468"
+      class="block w-full max-w-xl mx-auto h-auto"
+      role="img"
+      aria-labelledby="companion-arch-title companion-arch-desc"
+    >
+      <title id="companion-arch-title">Companion architecture</title>
+      <desc id="companion-arch-desc">
+        S5 machines, aqi.in and the dashboard talk to a Bun, Elysia and libSQL API. The Swift Mac app sends state to the API over HTTPS and long-polls it for commands, and also talks to the Pi data service directly over encrypted Bluetooth LE. The API streams to the Pi data service over server-sent events. The data service reads local sensors and writes display.json, which the Exact display draws.
+      </desc>
+      <defs>
+        <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#808080" />
+        </marker>
+        <marker id="arch-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#fbae3c" />
+        </marker>
+      </defs>
+
+      <g fill="none" stroke="#808080" stroke-width="1.5">
+        <path d="M170 70V124" marker-end="url(#arch-arrow)" />
+        <path d="M320 74V124" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)" />
+        <path d="M150 188V264" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)" />
+        <path d="M330 186V264" marker-end="url(#arch-arrow)" />
+        <path d="M372 326V392" marker-end="url(#arch-arrow)" />
+        <path d="M200 424H232V314H276" marker-end="url(#arch-arrow)" />
+      </g>
+      <path d="M206 294H274" fill="none" stroke="#fbae3c" stroke-width="1.75" marker-start="url(#arch-arrow-accent)" marker-end="url(#arch-arrow-accent)" />
+
+      <g font-size="11" fill="#808080">
+        <text x="178" y="102">HTTPS</text>
+        <text x="328" y="102">admin</text>
+        <text x="142" y="222" text-anchor="end">state ↑</text>
+        <text x="142" y="238" text-anchor="end">commands ↓</text>
+        <text x="338" y="230">SSE</text>
+        <text x="364" y="364" text-anchor="end">display.json · 1 Hz</text>
+      </g>
+      <g font-size="11" fill="#fbae3c" text-anchor="middle">
+        <text x="240" y="268">BLE</text>
+        <text x="240" y="282">AES-GCM</text>
+      </g>
+
+      {
+        boxes.map((box) => (
+          <g>
+            <rect x={box.x} y={box.y} width={box.w} height={h} rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.18" />
+            <text x={box.x + box.w / 2} y={box.y + 24} text-anchor="middle" font-size="14" font-weight="500" fill="#ffffff">{box.title}</text>
+            <text x={box.x + box.w / 2} y={box.y + 42} text-anchor="middle" font-size="11.5" fill="#9f9f9f">{box.sub}</text>
+          </g>
+        ))
+      }
+    </svg>
+  </div>
+</figure>

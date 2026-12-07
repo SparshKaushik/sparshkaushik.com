@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import { availableScreens } from "./screens";
+---
+
+{
+  availableScreens.length > 0 && (
+    <ul class="not-prose grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 my-8">
+      {availableScreens.map((screen) => (
+        <li class="flex flex-col gap-3">
+          <div class="rounded-[22px] bg-[#050505] p-2 sm:p-2.5 ring-1 ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <Image
+              src={screen.image}
+              alt={screen.alt}
+              loading="lazy"
+              class="block w-full h-auto my-0 rounded-md [image-rendering:pixelated]"
+            />
+          </div>
+          <div class="px-1">
+            <h3 class="text-base font-medium text-text">{screen.title}</h3>
+            <p class="text-sm leading-relaxed text-secondary-text">{screen.caption}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

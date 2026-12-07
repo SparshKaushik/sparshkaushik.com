@@ -1,0 +1,66 @@
+---
+layout: ../../../layouts/ProjectDetailsLayout.astro
+title: Companion
+description: Companion is a Raspberry Pi desk display for AI coding sessions, usage limits, weather, air quality and the Mac's Now Playing, with a native Exact UI and an encrypted Bluetooth link to a Swift menu-bar app.
+---
+
+import { Icon } from 'astro-icon/components';
+import ArchitectureDiagram from "../../../components/companion/ArchitectureDiagram.astro";
+import ScreenGallery from "../../../components/companion/ScreenGallery.astro";
+
+<p class="not-prose text-sm font-medium uppercase tracking-wider text-lead-text mb-2">Hardware · Personal project</p>
+
+# Companion: A Desk Display for My Coding Sessions
+
+Sep 2026 – present · Source is private
+
+## Overview
+
+Companion is a small touchscreen that sits next to my keyboard. It runs on a Raspberry Pi Zero with a 3.5" 480×320 ILI9486 resistive-touch LCD, turned to portrait, and shows what I would otherwise keep checking in other windows: the time, weather and indoor/outdoor air quality, my live AI coding-agent sessions, today's token usage and how fast I'm using up my Claude and Codex limits, and what my Mac is playing, with touch controls. When a session finishes or needs input, the whole card turns into a nudge.
+
+There is no browser on the Pi. The UI is a native [Exact](https://github.com/expo/exact) app, fed by a Bun service on the Pi, a Swift menu-bar app on the Mac and a small API with a web dashboard.
+
+## Screens
+
+Rendered by the real Exact binary at the panel's native 320×480, using test data.
+
+<ScreenGallery />
+
+## Architecture
+
+<ArchitectureDiagram />
+
+- **Pi display.** A native Exact (Rust + Hermes) app that draws a 320×480 portrait layout, rotated into the landscape panel. It reads an atomically written display.json snapshot once a second. If the data service stops, the clock keeps running and the status row shows offline.
+- **Pi data service.** Bun. It holds the device credential, follows the API over a bootstrap call and cursor-resumable server-sent events, reads the local sensors, owns the touch panel and writes the display snapshot every second.
+- **Mac menu-bar app.** Swift. It reports presence, battery and Now Playing from a media-control stream, smoothed so track changes and player handoffs don't flicker, with album art cached by content hash.
+- **API.** Bun + Elysia + libSQL, deployed with Docker Compose. It tracks coding sessions, usage and limits, device observations and outdoor air, and streams changes as replayable events. The Pi and the Mac each have their own token; the dashboard uses HttpOnly admin sessions.
+- **Dashboard.** React + shadcn/ui, for location, time zone, quiet hours, milestones and connected machines. Request and event types are shared across every part through one contracts package.
+
+## Mac ↔ Pi: Encrypted, Two Paths
+
+The Mac sends every state report to the API and, when the Pi is in range, straight to the Pi over Bluetooth LE. The desk keeps working without Wi-Fi or the API, and play/pause shows up instantly.
+
+- **Roles chosen for the radio.** The Pi is the GATT peripheral and only advertises; the Mac is the central. The Pi Zero shares one chip between Wi-Fi and Bluetooth, so it never scans.
+- **No OS-level pairing.** Each frame is AES-256-GCM with a random 12-byte nonce. The key is derived from the Mac's token with HMAC-SHA256; the API stores only a hash of the token and hands the derived key to the Pi.
+- **Bound to a direction.** Reports and commands use different associated data, so a captured frame can't be replayed the other way. A report must be newer than the last one accepted from either path; a command has a unique ID and expires after 10 seconds.
+- **Chunked framing.** Frames are split across GATT writes and notifications behind a three-byte message/index/count header, sized to the link. Commands fit the smallest ATT MTU.
+- **Two paths, first wins.** Tapping previous, play/pause or next updates the screen optimistically and sends the command both as a BLE notification and through the API, which the Mac long-polls. The Mac runs whichever copy of an ID arrives first and drops the other.
+
+Album art goes through the API only: 5–10 KB bursts over Bluetooth would starve the Pi's Wi-Fi.
+
+## Hardware and Touch
+
+- **My own touch handling.** Exact runs with input disabled; the data service reads the resistive panel through Linux evdev and decides what a touch does, so a tap re-renders immediately. Presses are debounced (a lift counts only after 150 ms off the glass), and the playback buttons get 80×56 px touch zones.
+- **On-device calibration.** Holding anywhere for 5 seconds starts calibration: five crosses, a fit check, then a test screen that shows where each tap lands. The mapping is stored outside the releases, so it survives deploys and reboots.
+- **Glance rotation.** Cards rotate every 8 seconds; a tap pauses on the current card for up to 5 minutes.
+- **Sensors.** Indoor PM2.5 from a Xiaomi air purifier over local miIO, outdoor PM2.5 from aqi.in, METAR weather with an Open-Meteo fallback, phone presence through a root-owned Bluetooth probe, PlayStation presence by unicast discovery, and Pi health (temperature, throttling, Wi-Fi, load).
+- **Pixel art.** Weather icons, the sun arc and notification art are dithered pixel art drawn by a script for the panel.
+- **Safe deploys.** Releases are rsynced to the Pi and switched in by a root-owned script that restarts both services, checks them and rolls back on failure.
+
+## Tech stack
+
+1. Pi display <Icon name="logos:raspberry-pi" /> <Icon name="logos:rust" style="background: white; border-radius: 100%;" /> <Icon name="logos:typescript-icon" />
+2. Pi data service <Icon name="vscode-icons:file-type-bun" /> <Icon name="logos:typescript-icon" /> <Icon name="logos:bluetooth" />
+3. Mac app <Icon name="logos:swift" /> <Icon name="logos:bluetooth" />
+4. API <Icon name="vscode-icons:file-type-bun" /> <Icon name="elysia" /> <Icon name="simple-icons:turso" /> <Icon name="logos:docker-icon" />
+5. Dashboard <Icon name="logos:react" /> <Icon name="simple-icons:shadcnui" /> <Icon name="logos:typescript-icon" />
