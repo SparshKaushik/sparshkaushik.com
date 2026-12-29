@@ -93,20 +93,35 @@ const experience: {
 	roles: { title: string; period: string; points: string[] }[];
 }[] = [
 	{
+		company: "OpenMemeBand",
+		location: "Open source",
+		roles: [
+			{
+				title: "Creator & Maintainer",
+				period: "Nov 2026 – Present",
+				points: [
+					"Building an open-source Android companion app for Xiaomi bands in Kotlin and Jetpack Compose.",
+					"It talks to the band directly over Bluetooth: notifications, calls, music, weather, watch faces and band apps.",
+					"Syncs activity, heart rate, sleep and workouts, and keeps the data on the phone with no account.",
+				],
+			},
+		],
+	},
+	{
 		company: "Circec Solutions (Newsa)",
 		location: "Gurugram, Haryana · Hybrid",
 		roles: [
 			{
 				title: "Software Engineer",
-				period: "Jul 2025 – Present",
+				period: "Jul 2025 – Dec 2026",
 				points: [
-					"Lead frontend for newsa.in, a C2C marketplace for quality secondhand items.",
+					"Led frontend for newsa.in, a C2C marketplace for quality secondhand items.",
 					"Built its iOS/Android app from scratch in Expo React Native, plus the Next.js storefront and admin tools.",
 					"Designed AI moderation that reviews every listing's photos and text before it goes live.",
 					"Re-architected photo uploads and image processing, and made feeds and app startup much faster.",
 					"Delivered checkout, shipping, chat with offers, reviews, seller payouts and ID verification.",
 					"Created an in-house component library for a dark-theme redesign, and wrote Swift/Kotlin native modules.",
-					"Own app releases, over-the-air updates and CI/CD.",
+					"Owned app releases, over-the-air updates and CI/CD.",
 				],
 			},
 			{
@@ -181,7 +196,7 @@ const sectionTitle = "text-2xl font-medium text-text mt-12 mb-6 first:mt-0";
 
 <Layout
   title="About · Sparsh Kaushik"
-  description="Software engineer building web and mobile apps. Experience at Circec Solutions (Newsa), Nightjar and VIPS, plus the tools I work with."
+  description="Software engineer building web and mobile apps. Currently working on OpenMemeBand, with experience at Circec Solutions (Newsa), Nightjar and VIPS, plus the tools I work with."
 >
   <main class="w-full flex flex-col items-center justify-center gap-6">
     <div class="w-full grid grid-cols-1 gap-8 md:grid-cols-[1fr_2fr] md:gap-20">
@@ -213,10 +228,15 @@ const sectionTitle = "text-2xl font-medium text-text mt-12 mb-6 first:mt-0";
         <h2 class={sectionTitle}>About Me</h2>
         <p class="text-base font-normal">
           I'm a software engineer who builds web and mobile products end to end.
-          At Circec Solutions I lead frontend for newsa.in, a C2C marketplace
-          for quality secondhand items. I built its iOS/Android app from scratch
-          in Expo React Native, built its Next.js storefront, and own its release
-          pipeline.
+          I'm currently working on OpenMemeBand, an open-source Android companion
+          app for Xiaomi bands that connects directly over Bluetooth and keeps
+          your data on your phone.
+        </p>
+        <p class="text-base font-normal mt-4">
+          Until December 2026 I led frontend at Circec Solutions for newsa.in, a
+          C2C marketplace for quality secondhand items. I built its iOS/Android
+          app from scratch in Expo React Native, built its Next.js storefront,
+          and owned its release pipeline.
         </p>
         <p class="text-base font-normal mt-4">
           Before that I built the events platform and attendance kiosks for

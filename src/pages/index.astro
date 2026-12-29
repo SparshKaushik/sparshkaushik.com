@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import ArrowLink from "../components/ArrowLink.astro";
 import InfoBox from "../components/InfoBox.astro";
 import InfoBoxText from "../components/InfoBoxText.astro";
@@ -6,6 +7,10 @@ import Github from "../components/icons/Github.astro";
 import Linkedin from "../components/icons/Linkedin.astro";
 import SocialButton from "../components/SocialButton.astro";
 import Layout from "../layouts/Layout.astro";
+import { fetchOpenMemeBandStars, OPENMEMEBAND_URL } from "../lib/openmemeband";
+
+// Count at build time; the script below refreshes it in the browser.
+const stars = await fetchOpenMemeBandStars();
 ---
 
 <Layout title="Sparsh Kaushik · Software Engineer">
@@ -16,7 +21,7 @@ import Layout from "../layouts/Layout.astro";
         <div class="flex flex-col items-start gap-2 md:gap-4">
           <div class="uppercase text-base leading-4 font-bold">Software Engineer</div>
           <h1 class="uppercase text-[2rem] leading-8 font-bold text-text!">Sparsh Kaushik</h1>
-          <p class="description">I build web &amp; mobile apps, currently leading frontend at Newsa.</p>
+          <p class="description">I build web &amp; mobile apps, currently working on OpenMemeBand.</p>
           <ArrowLink href="/about" label="About me" stretch />
         </div>
       </InfoBox>
@@ -29,9 +34,14 @@ import Layout from "../layouts/Layout.astro";
       </InfoBox>
     </div>
     <div class="w-full grid grid-cols-1 min-[750px]:grid-cols-[2fr_1fr] xl:grid-cols-[1fr_1fr_1.5fr] gap-4">
-      <InfoBox class="flex-col items-center justify-center gap-4">
-        <div class="uppercase text-[2rem] leading-8 font-bold text-center text-text!">4+</div>
-        <div class="uppercase text-sm leading-4 font-bold text-center whitespace-nowrap">Years of<br />Shipping</div>
+      <InfoBox as="a" href={OPENMEMEBAND_URL} target="_blank" rel="noopener noreferrer" class="flex-col items-center justify-center gap-4 rounded-[30px]">
+        <img src="/openmemeband.svg" alt="" width="72" height="72" class="w-18 h-18" />
+        <div class="flex items-center gap-2 text-[2rem] leading-8 font-bold text-text!">
+          <Icon name="mdi:star" class="w-8 h-8 text-accent" aria-hidden="true" />
+          <span data-omb-stars>{stars?.toLocaleString("en-US") ?? "–"}</span>
+        </div>
+        <div class="uppercase text-sm leading-4 font-bold text-center whitespace-nowrap">Stars on<br />OpenMemeBand</div>
+        <span class="sr-only">(opens GitHub in new tab)</span>
       </InfoBox>
       <InfoBox class="flex-col justify-around gap-4 pt-5!">
         <div class="flex items-center justify-between gap-4 md:gap-6">
@@ -60,3 +70,15 @@ import Layout from "../layouts/Layout.astro";
     </div>
   </main>
 </Layout>
+
+<script>
+  import { fetchOpenMemeBandStars } from "../lib/openmemeband";
+
+  // astro:page-load also fires after client-side navigations.
+  document.addEventListener("astro:page-load", async () => {
+    const count = document.querySelector("[data-omb-stars]");
+    if (!count) return;
+    const stars = await fetchOpenMemeBandStars();
+    if (stars !== null) count.textContent = stars.toLocaleString("en-US");
+  });
+</script>
